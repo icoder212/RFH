@@ -33,7 +33,7 @@ export default function Home() {
           <div className="min-w-0">
             <Link
               to="/get-help"
-              className="group inline-flex max-w-full items-center gap-2.5 rounded-full bg-white/80 py-1.5 pl-1.5 pr-4 text-sm no-underline shadow-soft ring-1 ring-sand-200 backdrop-blur transition hover:ring-pine-300"
+              className="group inline-flex max-w-full items-center gap-2.5 rounded-full bg-white/90 py-1.5 pl-1.5 pr-4 text-sm no-underline shadow-soft ring-1 ring-sand-200 transition hover:ring-pine-300"
             >
               <span className="inline-flex items-center gap-1.5 rounded-full bg-pine-800 px-2.5 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
                 <span className="relative flex h-1.5 w-1.5">
@@ -90,7 +90,7 @@ export default function Home() {
 
         {/* Honest numbers */}
         <Container size="wide" className="relative pb-14">
-          <dl className="grid grid-cols-2 overflow-hidden rounded-3xl bg-white/70 shadow-soft ring-1 ring-sand-200 backdrop-blur lg:grid-cols-4">
+          <dl className="grid grid-cols-2 overflow-hidden rounded-3xl bg-white/80 shadow-soft ring-1 ring-sand-200 lg:grid-cols-4">
             {[
               { value: '£0', label: 'Cost to you, now and always' },
               { value: '100%', label: 'Of messages read by a real person' },
@@ -304,7 +304,7 @@ export default function Home() {
             <div aria-hidden className="pointer-events-none absolute -bottom-20 -right-10 h-64 w-64 rounded-full bg-clay-700/60" />
             <div className="relative">
               <h2 className="text-3xl font-semibold text-white sm:text-5xl">Reaching out is the hardest part</h2>
-              <p className="mx-auto mt-5 max-w-xl text-lg text-clay-50">
+              <p className="mx-auto mt-5 max-w-xl text-lg text-white">
                 Send a message whenever you&rsquo;re ready. I aim to reply within {site.responseTime}.
               </p>
               <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">

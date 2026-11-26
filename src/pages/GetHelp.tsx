@@ -30,6 +30,7 @@ const cannot = [
 const faqs: FaqItem[] = [
   {
     q: 'Is it really free?',
+    text: `Yes, completely. There are no fees, no donations and no hidden catch, and there never will be. If anyone ever asks you for money in the name of ${site.name}, it's a scam.`,
     a: (
       <p>
         Yes. Completely. There are no fees, no donations and no hidden catch, and there never will be. If anyone ever
@@ -39,6 +40,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'Do I have to give my real name?',
+    text: 'No. A first name or a nickname is fine. I just need a safe way to reply to you, such as an email address or phone number.',
     a: (
       <p>
         No. A first name or a nickname is fine. I just need a safe way to reply to you, such as an email address or
@@ -48,6 +50,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'Will anyone else know I got in touch?',
+    text: "No, not without your permission. Your message is private, and I only share details with a helper or organisation if you agree. The one exception: if I believe someone is at serious risk of harm, I may need to contact the emergency services. Where it's safe, I'll always try to talk to you first.",
     a: (
       <>
         <p>
@@ -64,6 +67,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'Do I have to be in a crisis to get in touch?',
+    text: "Not at all. Many people get in touch about small things that feel big, or simply because they don't know where to start. Getting help early often stops things getting worse.",
     a: (
       <p>
         Not at all. Many people get in touch about small things that feel big, or simply because they don&rsquo;t
@@ -73,6 +77,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'I live in Scotland, Wales or Northern Ireland. Can you still help?',
+    text: "Yes, I welcome messages from anywhere in the UK. Some services and rules are different in each nation, so I'll make sure you're pointed to the right ones for where you live.",
     a: (
       <p>
         Yes, I welcome messages from anywhere in the UK. Some services and rules are different in each nation, so
@@ -82,6 +87,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'Can you guarantee you can help?',
+    text: "I can't promise to solve everything, and I'll always be honest with you. But I promise to read your message, take it seriously and do my best to find a way forward, even if that's connecting you with someone better placed to help.",
     a: (
       <p>
         I can&rsquo;t promise to solve everything, and I&rsquo;ll always be honest with you. But I promise to read
@@ -96,6 +102,17 @@ export default function GetHelp() {
   useDocumentMeta({
     title: 'Get help',
     path: '/get-help',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.text },
+        })),
+      },
+    ],
     description: `Free, private, judgement-free help for anyone in the UK going through a hard time. Tell ${site.name} what's going on and get a personal reply.`,
   })
 

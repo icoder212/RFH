@@ -35,7 +35,7 @@ export function Logo({ tone = 'dark', className }: { tone?: 'dark' | 'light'; cl
         )}
         style={{ fontVariationSettings: '"SOFT" 100' }}
       >
-        {first} <span className={tone === 'dark' ? 'text-clay-600' : 'text-clay-300'}>{rest.join(' ')}</span>
+        {first} <span className={tone === 'dark' ? 'text-clay-700' : 'text-clay-300'}>{rest.join(' ')}</span>
       </span>
     </Link>
   )

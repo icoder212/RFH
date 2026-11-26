@@ -5,7 +5,7 @@
  * Also writes: sitemap.xml, robots.txt, llms.txt and llms-full.txt.
  * Runs automatically as part of `npm run build`.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -20,11 +20,20 @@ const OG_IMAGE = { url: `${SITE}/og-image.png`, width: 1200, height: 630, alt: `
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const jsonLd = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c')
 
+// Preload the two main fonts so headings and text appear sooner (helps Core Web Vitals).
+const assetFiles = readdirSync(join(dist, 'assets'))
+const preloadFonts = [/^fraunces-latin-soft-normal-.*\.woff2$/, /^nunito-sans-latin-wght-normal-.*\.woff2$/]
+  .map((re) => assetFiles.find((f) => re.test(f)))
+  .filter(Boolean)
+  .map((f) => `    <link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`)
+  .join('\n')
+
 // The template is the page Vite built; strip the generic tags we're about to replace.
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
   .replace(/\s*<title>[\s\S]*?<\/title>/, '')
   .replace(/\s*<meta\s+name="description"[\s\S]*?\/>/, '')
   .replace(/\s*<meta\s+property="og:[^"]+"[^>]*\/>/g, '')
+  .replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n${preloadFonts}`)
 
 function headFor(path, meta, { notFound = false } = {}) {
   const title = meta.title ? `${meta.title} | ${site.name}` : DEFAULT_TITLE
@@ -52,9 +61,26 @@ function headFor(path, meta, { notFound = false } = {}) {
     `<meta name="twitter:image" content="${esc(OG_IMAGE.url)}" />`,
     ...(meta.published ? [`<meta property="article:published_time" content="${esc(meta.published)}" />`] : []),
     ...(meta.modified ? [`<meta property="article:modified_time" content="${esc(meta.modified)}" />`] : []),
-    ...(meta.jsonLd ?? []).map((obj) => `<script type="application/ld+json">${jsonLd(obj)}</script>`),
+    ...withBreadcrumbs(path, meta, notFound).map((obj) => `<script type="application/ld+json">${jsonLd(obj)}</script>`),
   ]
   return tags.map((t) => `    ${t}`).join('\n')
+}
+
+/** Adds a simple Home > Page breadcrumb to inner pages that don't define their own. */
+function withBreadcrumbs(path, meta, notFound) {
+  const list = meta.jsonLd ?? []
+  if (path === '/' || notFound || meta.noindex || list.some((o) => o['@type'] === 'BreadcrumbList')) return list
+  return [
+    ...list,
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: meta.title ?? site.name, item: `${SITE}${path}` },
+      ],
+    },
+  ]
 }
 
 function fileFor(path) {
@@ -99,6 +125,36 @@ ${pages
 </urlset>
 `
 writeFileSync(join(dist, 'sitemap.xml'), sitemap)
+
+/* ── rss.xml: blog feed for feed readers, aggregators and AI crawlers ── */
+const rfc822 = (d) => new Date(`${d}T09:00:00Z`).toUTCString()
+const xml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+writeFileSync(
+  join(dist, 'rss.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>${xml(site.name)}: guides</title>
+  <link>${SITE}/blog</link>
+  <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
+  <description>${xml('Plain-English guides to free help across the UK: food, money, housing, student life, staying safe and more.')}</description>
+  <language>en-gb</language>
+${posts
+  .map(
+    (p) => `  <item>
+    <title>${xml(p.title)}</title>
+    <link>${SITE}/blog/${p.slug}</link>
+    <guid isPermaLink="true">${SITE}/blog/${p.slug}</guid>
+    <pubDate>${rfc822(p.date)}</pubDate>
+    <category>${xml(p.category)}</category>
+    <description>${xml(p.excerpt)}</description>
+  </item>`,
+  )
+  .join('\n')}
+</channel>
+</rss>
+`,
+)
 
 /* ── robots.txt: everyone welcome, including AI search and assistant crawlers ── */
 const aiBots = [
@@ -149,6 +205,7 @@ ${pages.filter(isLegal).map(line).join('\n')}
 
 ## Optional
 - [Full text of all guides](${SITE}/llms-full.txt): every guide in plain Markdown
+- [RSS feed of guides](${SITE}/rss.xml)
 `
 writeFileSync(join(dist, 'llms.txt'), summary)
 
@@ -174,4 +231,4 @@ ${p.body.trim()}
   .join('\n')}`
 writeFileSync(join(dist, 'llms-full.txt'), full)
 
-console.log(`Pre-rendered ${pages.length} pages + 404 for ${SITE}; wrote sitemap.xml, robots.txt, llms.txt, llms-full.txt`)
+console.log(`Pre-rendered ${pages.length} pages + 404 for ${SITE}; wrote sitemap.xml, rss.xml, robots.txt, llms.txt, llms-full.txt`)

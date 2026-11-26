@@ -156,7 +156,7 @@ export default function OfferHelp() {
           <div className="mt-10 flex flex-col items-start gap-4 rounded-[2.5rem] bg-clay-600 p-8 text-white sm:flex-row sm:items-center sm:justify-between sm:p-10">
             <div>
               <h2 className="text-2xl font-semibold text-white">Ready to lend a hand?</h2>
-              <p className="mt-1 text-clay-50">Tell me how you&rsquo;d like to help. Every offer is appreciated.</p>
+              <p className="mt-1 text-white">Tell me how you&rsquo;d like to help. Every offer is appreciated.</p>
             </div>
             <ButtonLink to="/contact?reason=offer" variant="light" size="lg">
               Offer help

@@ -36,7 +36,7 @@ export function PhotoCard({
         )}
       />
       {chip && (
-        <figcaption className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/85 px-3.5 py-1.5 text-sm font-bold text-pine-900 shadow-soft ring-1 ring-white/60 backdrop-blur-md">
+        <figcaption className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-sm font-bold text-pine-900 shadow-soft ring-1 ring-white/60">
           {Icon && <Icon aria-hidden className="h-4 w-4 text-clay-600" />}
           {chip}
         </figcaption>

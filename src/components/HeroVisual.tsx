@@ -17,7 +17,7 @@ export function HeroVisual() {
       {/* Warm glow behind the photo */}
       <div
         aria-hidden
-        className="absolute -inset-8 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(244_200_177/0.7),transparent)] blur-2xl"
+        className="absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(244_200_177/0.55),transparent)]"
       />
 
       {/* Main photo in the brand's arch shape */}
@@ -34,7 +34,7 @@ export function HeroVisual() {
           className="h-full w-full object-cover object-[45%_50%]"
         />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-pine-950/40 via-transparent to-transparent" />
-        <figcaption className="absolute bottom-5 right-5 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3.5 py-1.5 text-sm font-bold text-pine-900 shadow-soft backdrop-blur-md">
+        <figcaption className="absolute bottom-5 right-5 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-sm font-bold text-pine-900 shadow-soft">
           <MapPin aria-hidden className="h-4 w-4 text-clay-600" />
           Across the UK
         </figcaption>
@@ -59,7 +59,7 @@ export function HeroVisual() {
 
       {/* "How a message is handled" card */}
       <div
-        className="animate-float absolute -right-4 top-[14%] hidden w-[17.5rem] lg:-right-3 lg:w-[16rem] xl:w-[17.5rem] rounded-3xl bg-white/95 p-4 shadow-lift ring-1 ring-sand-200 backdrop-blur-md sm:block xl:-right-12"
+        className="animate-float absolute -right-4 top-[14%] hidden w-[17.5rem] lg:-right-3 lg:w-[16rem] xl:w-[17.5rem] rounded-3xl bg-white p-4 shadow-lift ring-1 ring-sand-200 sm:block xl:-right-12"
         aria-label="How your message is handled"
         role="img"
       >

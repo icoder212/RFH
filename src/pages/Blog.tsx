@@ -13,6 +13,24 @@ export default function Blog() {
   useDocumentMeta({
     title: 'Guides & blog',
     path: '/blog',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: `Guides & blog | ${site.name}`,
+        url: `${site.url}/blog`,
+        inLanguage: 'en-GB',
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: getPosts().map((p, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            url: `${site.url}/blog/${p.slug}`,
+            name: p.title,
+          })),
+        },
+      },
+    ],
     description: `Plain-English guides from ${site.name} on finding free help in the UK: food, money, housing, student life and more.`,
   })
   const [params, setParams] = useSearchParams()

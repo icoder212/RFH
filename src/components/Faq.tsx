@@ -4,6 +4,8 @@ import { ChevronDown } from 'lucide-react'
 export interface FaqItem {
   q: string
   a: ReactNode
+  /** Plain-text answer, used for search engines and AI assistants (FAQ structured data) */
+  text: string
 }
 
 export function Faq({ items }: { items: FaqItem[] }) {
