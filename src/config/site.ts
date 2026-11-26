@@ -20,7 +20,7 @@ export const site = {
   url: ((import.meta.env.VITE_SITE_URL as string | undefined) || window.location.origin).replace(/\/$/, ''),
 
   /** The inbox you'll answer from. Shown across the site and in the legal pages. */
-  email: 'hello@kushchheda.com',
+  email: 'help@reachforhelp.org.uk',
 
   founder: {
     /** TODO: your name as you want it shown publicly (a first name is fine). */
@@ -37,18 +37,28 @@ export const site = {
 
   legal: {
     /** Update whenever you change the Privacy notice or Terms. */
-    lastUpdated: '23 November 2026',
+    lastUpdated: '26 November 2026',
     /** TODO: change to "Scotland" or "Northern Ireland" if you live there. */
     jurisdiction: 'England and Wales',
     /** How long contact messages are kept after the last contact. */
     retentionMonths: 12,
-    /** Who provides the contact form service (named in the Privacy notice). */
-    formProvider: 'Formspree',
-    formProviderPrivacyUrl: 'https://formspree.io/legal/privacy-policy',
+    /** Companies that handle contact form messages for you (named in the Privacy notice). */
+    processors: [
+      {
+        name: 'Vercel',
+        role: 'hosts this website and securely passes contact form messages to my inbox',
+        privacyUrl: 'https://vercel.com/legal/privacy-policy',
+      },
+      {
+        name: 'IONOS',
+        role: 'provides my email inbox',
+        privacyUrl: 'https://www.ionos.co.uk',
+      },
+    ],
   },
 
-  /** Contact form endpoint: set VITE_CONTACT_ENDPOINT in a .env file (see .env.example). */
-  formEndpoint: (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined) ?? '',
+  /** Where the contact form sends messages (this site's own server function, see api/contact.js). */
+  formEndpoint: (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined) || '/api/contact',
 
   /** Where the "Leave this site" button sends people. */
   quickExitUrl: 'https://www.bbc.co.uk/weather',

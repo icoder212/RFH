@@ -123,10 +123,17 @@ export default function Privacy() {
           <strong>Helpers and organisations:</strong> only if you agree, and only what they need to know.
         </li>
         <li>
-          <strong>Service providers</strong> who help run this website and handle messages for me, such as the contact
-          form service ({legal.formProvider}), my email provider and the website host. They may only use your
-          information to provide their service to me. You can read{' '}
-          <a href={legal.formProviderPrivacyUrl}>{legal.formProvider}&rsquo;s privacy policy</a>.
+          <strong>Service providers</strong> who help run this website and handle messages for me. They may only use
+          your information to provide their service to me:
+          <ul>
+            {legal.processors.map((p) => (
+              <li key={p.name}>
+                <a href={p.privacyUrl}>{p.name}</a>, which {p.role}
+              </li>
+            ))}
+          </ul>
+          When you use the contact form, your message goes straight to my inbox. It isn&rsquo;t stored on the
+          website, and you won&rsquo;t receive an automatic email from me, in case someone else can see your inbox.
         </li>
         <li>
           <strong>Emergency services or authorities:</strong> only if I believe you or someone else is at serious risk of
@@ -137,9 +144,10 @@ export default function Privacy() {
 
       <h2>5. Information stored outside the UK</h2>
       <p>
-        Some service providers, including {legal.formProvider}, may store information outside the UK, for example in
-        the USA. When this happens, I make sure the safeguards required by UK law are in place, such as the UK&ndash;US
-        &ldquo;data bridge&rdquo; or the ICO&rsquo;s International Data Transfer Agreement.
+        The contact form is processed on Vercel&rsquo;s servers in London. Vercel is a US company, so some
+        information, such as technical logs, may be handled outside the UK. When this happens, the safeguards required
+        by UK law are in place, such as the UK&ndash;US &ldquo;data bridge&rdquo; or the ICO&rsquo;s International Data
+        Transfer Agreement.
       </p>
 
       <h2>6. How long I keep it</h2>

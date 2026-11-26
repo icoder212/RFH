@@ -37,15 +37,24 @@ npm run typecheck  # check the code for mistakes
 - [ ] Optional: add a real photo of yourself in place of the initial circle.
 
 ### 3. Contact form
-1. Create a free account at [formspree.io](https://formspree.io) and create a form.
-2. Copy `.env.example` to `.env` and set:
-   ```
-   VITE_CONTACT_ENDPOINT=https://formspree.io/f/xxxxxxx
-   ```
-3. Add the same variable in Vercel (**Settings → Environment Variables**) and redeploy.
+Messages are sent by the website's own server function (`api/contact.js`, running on Vercel in London) through your IONOS mailbox to **help@reachforhelp.org.uk**. There's no third-party form service and no submission limit.
 
-Until this is set, the form falls back to opening the visitor's email app, so nothing is lost.
-If you use a different form service, update `legal.formProvider` in `site.ts` and the `connect-src` line in `public/_headers` and `vercel.json`.
+In Vercel, go to **Settings → Environment Variables**, add these, then **Redeploy**:
+
+| Name | Value |
+|---|---|
+| `SMTP_USER` | `help@reachforhelp.org.uk` (the mailbox that sends) |
+| `SMTP_PASS` | that mailbox's password (tick **Sensitive**) |
+
+Optional: `CONTACT_TO` (where messages arrive, default help@reachforhelp.org.uk), `SMTP_HOST` (default `smtp.ionos.co.uk`), `SMTP_PORT` (default `587`).
+
+Until these are set, the form falls back to opening the visitor's email app, so nothing is lost.
+
+**Built-in protection:** spam traps (a hidden field, and a check for forms filled in under 3 seconds), only accepting messages sent from this website, a limit of 5 messages per 10 minutes per visitor, checks on every field, and header-injection protection.
+
+**Safety by design:** the visitor never receives an automatic email, in case someone else reads their inbox. If they said it isn't safe to leave a voicemail or text, the email you receive starts with a clear warning.
+
+**Testing on your computer:** copy `.env.example` to `.env.local`, add your password, and run `npm run dev`. `.env.local` is ignored by git, so it's never uploaded.
 
 ### 4. Legal and safeguarding (please read)
 This site was written to be careful and honest, but **it isn't legal advice**. Before launch:

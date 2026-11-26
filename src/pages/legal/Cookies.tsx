@@ -28,8 +28,8 @@ export default function Cookies() {
 
       <h2>The contact form</h2>
       <p>
-        When you send a message, the details you type are sent securely to the form service ({site.legal.formProvider})
-        so they can be passed on to me. This doesn&rsquo;t place cookies on your device. See the{' '}
+        When you send a message, the details you type are sent securely to this website&rsquo;s server and passed
+        straight to my email inbox. This doesn&rsquo;t place cookies on your device. See the{' '}
         <Link to="/privacy">privacy notice</Link> for how that information is used.
       </p>
 

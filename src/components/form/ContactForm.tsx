@@ -112,7 +112,8 @@ const yesNo: { value: YesNo; label: string }[] = [
   { value: 'not-sure', label: 'Not sure' },
 ]
 
-function buildPayload(v: FormValues) {
+/** Human-readable summary, used when the visitor's own email app is the fallback. */
+function buildEmailSummary(v: FormValues) {
   const reason = labelFor(reasons, v.reason)
   return {
     _subject: `[${site.name}] ${reason}`,
@@ -136,12 +137,35 @@ function buildPayload(v: FormValues) {
 }
 
 function mailtoFallback(v: FormValues) {
-  const p = buildPayload(v)
+  const p = buildEmailSummary(v)
   const body = Object.entries(p)
     .filter(([k]) => !k.startsWith('_'))
     .map(([k, val]) => `${k}: ${val}`)
     .join('\n')
   return `mailto:${site.email}?subject=${encodeURIComponent(p._subject)}&body=${encodeURIComponent(body)}`
+}
+
+/** What the website's own server (api/contact.js) receives. */
+function buildApiPayload(v: FormValues, elapsedMs: number) {
+  return {
+    reason: v.reason,
+    name: v.name.trim(),
+    area: v.area.trim(),
+    contactMethod: v.contactMethod,
+    email: v.contactMethod === 'email' ? v.email.trim() : '',
+    phone: v.contactMethod === 'phone' ? v.phone.trim() : '',
+    safeToMessage: v.contactMethod === 'phone' ? v.safeToMessage : '',
+    bestTime: v.bestTime.trim(),
+    topics: v.topics,
+    personAware: v.reason === 'refer' ? v.personAware : '',
+    offerTypes: v.reason === 'offer' ? v.offerTypes : [],
+    anonymous: v.reason === 'offer' ? v.anonymous : '',
+    message: v.message.trim(),
+    over18: v.over18,
+    consent: v.consent,
+    website: v.website,
+    elapsedMs,
+  }
 }
 
 export function ContactForm({
@@ -153,9 +177,10 @@ export function ContactForm({
 }) {
   const [values, setValues] = useState<FormValues>(() => initial(defaultReason))
   const [errors, setErrors] = useState<Errors>({})
-  const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle')
+  const [status, setStatus] = useState<'idle' | 'sending' | 'error' | 'busy'>('idle')
   const summaryRef = useRef<HTMLDivElement>(null)
   const submitted = useRef(false)
+  const openedAt = useRef(Date.now())
 
   useEffect(() => {
     if (defaultReason) setValues((v) => ({ ...v, reason: defaultReason }))
@@ -185,21 +210,39 @@ export function ContactForm({
       return
     }
 
-    if (!site.formEndpoint) {
-      window.location.href = mailtoFallback(values)
-      onSuccess(values.reason as Reason)
-      return
-    }
-
     setStatus('sending')
     try {
       const res = await fetch(site.formEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(buildPayload(values)),
+        body: JSON.stringify(buildApiPayload(values, Date.now() - openedAt.current)),
       })
-      if (!res.ok) throw new Error(`Status ${res.status}`)
-      onSuccess(values.reason as Reason)
+      if (res.ok) {
+        onSuccess(values.reason as Reason)
+        return
+      }
+      if (res.status === 503) {
+        // Email sending isn't set up yet: hand over to the visitor's email app so nothing is lost.
+        window.location.href = mailtoFallback(values)
+        onSuccess(values.reason as Reason)
+        return
+      }
+      if (res.status === 429) {
+        setStatus('busy')
+        return
+      }
+      if (res.status === 400) {
+        const data = (await res.json().catch(() => null)) as { fields?: Errors } | null
+        const fields = data?.fields ?? {}
+        const known = Object.fromEntries(Object.entries(fields).filter(([k]) => fieldOrder.includes(k as keyof FormValues)))
+        if (Object.keys(known).length) {
+          setStatus('idle')
+          setErrors(known)
+          requestAnimationFrame(() => summaryRef.current?.focus())
+          return
+        }
+      }
+      throw new Error(`Status ${res.status}`)
     } catch {
       setStatus('error')
     }
@@ -210,13 +253,6 @@ export function ContactForm({
 
   return (
     <form onSubmit={handleSubmit} noValidate className="grid gap-9">
-      {import.meta.env.DEV && !site.formEndpoint && (
-        <p className="rounded-2xl bg-sun-100 p-4 text-sm text-ink ring-1 ring-sun-300">
-          <strong>Developer note:</strong> the form isn&rsquo;t connected yet, so messages will open in the
-          visitor&rsquo;s email app. Set <code>VITE_CONTACT_ENDPOINT</code> in <code>.env</code> (see README).
-        </p>
-      )}
-
       {errorList.length > 0 && (
         <div
           ref={summaryRef}
@@ -440,6 +476,19 @@ export function ContactForm({
           . I can ask for my details to be deleted at any time.
         </Checkbox>
       </div>
+
+      {status === 'busy' && (
+        <div role="alert" className="rounded-3xl bg-clay-50 p-5 ring-2 ring-clay-600">
+          <p className="font-extrabold text-clay-800">Sorry, too many messages have been sent from here recently.</p>
+          <p className="mt-1">
+            Please wait a few minutes and try again, or email me directly at{' '}
+            <a href={mailtoFallback(values)} className="font-bold text-pine-700">
+              {site.email}
+            </a>
+            .
+          </p>
+        </div>
+      )}
 
       {status === 'error' && (
         <div role="alert" className="rounded-3xl bg-clay-50 p-5 ring-2 ring-clay-600">
