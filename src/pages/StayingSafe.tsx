@@ -14,7 +14,9 @@ const never = [
   'Ask you to buy gift cards, vouchers or cryptocurrency',
   'Pressure you to decide anything quickly',
   'Ask you to meet anyone alone in a private place',
-  'Contact you from any email address other than ' + site.email,
+  site.mailboxReady
+    ? 'Contact you from any email address other than ' + site.email
+    : 'Contact you out of the blue. I only ever reply to messages you have sent me first',
 ]
 
 export default function StayingSafe() {

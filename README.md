@@ -37,6 +37,12 @@ npm run typecheck  # check the code for mistakes
 - [ ] Optional: add a real photo of yourself in place of the initial circle.
 
 ### 3. Contact form
+> **Right now the form is switched off.** help@ is a forwarding address, so the Contact page asks people to email help@reachforhelp.org.uk instead. It offers one-click email buttons with prompts, and a "Copy address" button.
+>
+> **To switch the form on later:** buy email hosting, create the `website@` mailbox, add `SMTP_USER` and `SMTP_PASS` in Vercel (steps below), then set `mailboxReady: true` in `src/config/site.ts` and push.
+>
+> Turning it on also restores the promise "I'll only ever contact you from help@reachforhelp.org.uk". For now the site only promises to reply to messages people send first, because a forwarding address can't send email.
+
 Messages are sent by the website's own server function (`api/contact.js`, running on Vercel in London) through a dedicated IONOS mailbox, **website@reachforhelp.org.uk**, to **help@reachforhelp.org.uk**. help@ is a forwarding address, which is fine for receiving, but it can't send because forwarders have no password. There's no third-party form service and no submission limit.
 
 **One-time setup**

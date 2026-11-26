@@ -19,8 +19,18 @@ export const site = {
    */
   url: ((import.meta.env.VITE_SITE_URL as string | undefined) || window.location.origin).replace(/\/$/, ''),
 
-  /** The inbox you'll answer from. Shown across the site and in the legal pages. */
+  /** The address people contact you on. Shown across the site and in the legal pages. */
   email: 'help@reachforhelp.org.uk',
+
+  /**
+   * EMAIL SWITCH
+   * false = help@ is only a forwarding address (no email hosting yet):
+   *         the Contact page asks people to email you instead of showing the form, and the site
+   *         doesn't promise replies come from help@ (a forwarding address can't send email).
+   * true  = you have a real mailbox and have added SMTP_USER / SMTP_PASS in Vercel (see README):
+   *         the contact form is switched back on.
+   */
+  mailboxReady: false,
 
   founder: {
     /** TODO: your name as you want it shown publicly (a first name is fine). */
@@ -51,7 +61,7 @@ export const site = {
       },
       {
         name: 'IONOS',
-        role: 'provides my email inbox',
+        role: 'manages email for reachforhelp.org.uk and delivers messages to my private inbox',
         privacyUrl: 'https://www.ionos.co.uk',
       },
     ],

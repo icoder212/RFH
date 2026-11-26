@@ -60,7 +60,7 @@ export const helpAreas: Item[] = [
 export const steps = [
   {
     title: 'You get in touch',
-    text: 'Send a message using the contact form. Share as much or as little as you like. You can use a first name only.',
+    text: 'Send me a message from the Contact page. Share as much or as little as you like. You can use a first name only.',
   },
   {
     title: 'I listen, and we make a plan',

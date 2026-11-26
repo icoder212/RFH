@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { CircleCheck, Clock, Mail, ShieldCheck } from 'lucide-react'
+import { EmailContact } from '../components/EmailContact'
 import { ContactForm, type Reason } from '../components/form/ContactForm'
 import { PageHeader } from '../components/PageHeader'
 import { UrgentHelp } from '../components/UrgentHelp'
@@ -91,14 +92,24 @@ export default function Contact() {
       <section className="py-16">
         <Container size="wide" className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
           <div className="rounded-[2.5rem] bg-white p-6 shadow-soft ring-1 ring-sand-200 sm:p-10">
-            <ContactForm defaultReason={defaultReason} onSuccess={(r) => { setSent(r); window.scrollTo({ top: 0 }) }} />
+            {site.mailboxReady ? (
+              <ContactForm
+                defaultReason={defaultReason}
+                onSuccess={(r) => {
+                  setSent(r)
+                  window.scrollTo({ top: 0 })
+                }}
+              />
+            ) : (
+              <EmailContact defaultReason={defaultReason} />
+            )}
           </div>
 
           <aside className="grid content-start gap-6">
             <div className="rounded-4xl bg-clay-50 p-7 ring-1 ring-clay-200">
               <h2 className="font-sans text-lg font-extrabold text-clay-800">Is this an emergency?</h2>
               <p className="mt-2">
-                This form isn&rsquo;t monitored around the clock. If you&rsquo;re in danger, call{' '}
+                Messages aren&rsquo;t monitored around the clock. If you&rsquo;re in danger, call{' '}
                 <a href="tel:999" className="font-extrabold text-clay-800">999</a>. To talk to someone now, call
                 Samaritans free on{' '}
                 <a href="tel:116123" className="font-extrabold text-clay-800">116 123</a>.
@@ -122,22 +133,33 @@ export default function Contact() {
                     </span>
                   </span>
                 </li>
-                <li className="flex gap-4">
-                  <Mail aria-hidden className="mt-1 h-5 w-5 shrink-0 text-pine-600" />
-                  <span>
-                    <strong className="block text-pine-900">Prefer email?</strong>
-                    <a href={`mailto:${site.email}`} className="font-bold text-pine-700">
-                      {site.email}
-                    </a>
-                  </span>
-                </li>
+                {site.mailboxReady && (
+                  <li className="flex gap-4">
+                    <Mail aria-hidden className="mt-1 h-5 w-5 shrink-0 text-pine-600" />
+                    <span>
+                      <strong className="block text-pine-900">Prefer email?</strong>
+                      <a href={`mailto:${site.email}`} className="font-bold text-pine-700">
+                        {site.email}
+                      </a>
+                    </span>
+                  </li>
+                )}
               </ul>
             </div>
             <div className="rounded-4xl bg-pine-800 p-7 text-white">
               <h2 className="font-sans text-lg font-extrabold text-white">A quick safety note</h2>
               <p className="mt-2 text-pine-100">
-                I&rsquo;ll only ever contact you from <strong className="text-white">{site.email}</strong> or the
-                number you gave me, and I will never ask for money or bank details.{' '}
+                {site.mailboxReady ? (
+                  <>
+                    I&rsquo;ll only ever contact you from <strong className="text-white">{site.email}</strong> or the
+                    number you gave me, and I will never ask for money or bank details.{' '}
+                  </>
+                ) : (
+                  <>
+                    I&rsquo;ll only ever reply to a message you&rsquo;ve sent me first, and I will never ask for money
+                    or bank details.{' '}
+                  </>
+                )}
                 <Link to="/staying-safe" className="font-bold text-sun-300">How I keep you safe</Link>
               </p>
             </div>
