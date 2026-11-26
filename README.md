@@ -37,14 +37,18 @@ npm run typecheck  # check the code for mistakes
 - [ ] Optional: add a real photo of yourself in place of the initial circle.
 
 ### 3. Contact form
-Messages are sent by the website's own server function (`api/contact.js`, running on Vercel in London) through your IONOS mailbox to **help@reachforhelp.org.uk**. There's no third-party form service and no submission limit.
+Messages are sent by the website's own server function (`api/contact.js`, running on Vercel in London) through a dedicated IONOS mailbox, **website@reachforhelp.org.uk**, to **help@reachforhelp.org.uk**. help@ is a forwarding address, which is fine for receiving, but it can't send because forwarders have no password. There's no third-party form service and no submission limit.
 
-In Vercel, go to **Settings → Environment Variables**, add these, then **Redeploy**:
+**One-time setup**
+1. In IONOS, go to **Email → Create email address**, choose a **mailbox** (not forwarding), name it `website`, and set a strong password.
+2. In Vercel, go to **Settings → Environment Variables**, add these, then **Redeploy**:
 
 | Name | Value |
 |---|---|
-| `SMTP_USER` | `help@reachforhelp.org.uk` (the mailbox that sends) |
+| `SMTP_USER` | `website@reachforhelp.org.uk` (the mailbox that sends) |
 | `SMTP_PASS` | that mailbox's password (tick **Sensitive**) |
+
+Nobody needs to read the website@ mailbox. It only sends. Your domain's SPF, DKIM and DMARC records are already set up for IONOS, so these emails pass spam checks, including after forwarding.
 
 Optional: `CONTACT_TO` (where messages arrive, default help@reachforhelp.org.uk), `SMTP_HOST` (default `smtp.ionos.co.uk`), `SMTP_PORT` (default `587`).
 

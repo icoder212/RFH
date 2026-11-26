@@ -4,7 +4,8 @@
  * Used by the Vercel function in api/contact.js, and by the local dev server (vite.config.ts).
  * Messages are emailed through your own mailbox (IONOS) using these environment variables:
  *
- *   SMTP_USER   the mailbox that sends the email, e.g. help@reachforhelp.org.uk   (required)
+ *   SMTP_USER   the IONOS mailbox that sends, e.g. website@reachforhelp.org.uk (required;
+ *               must be a real mailbox, not a forwarding address)
  *   SMTP_PASS   that mailbox's password                                          (required)
  *   SMTP_HOST   default smtp.ionos.co.uk
  *   SMTP_PORT   default 587 (STARTTLS). 465 also works (SSL).
