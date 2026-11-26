@@ -7,6 +7,7 @@ import { site } from '../config/site'
 import { formatDate, getCategories, getPosts } from '../lib/blog'
 import { cn } from '../lib/cn'
 import { useDocumentMeta } from '../lib/useDocumentMeta'
+import { useHydrated } from '../lib/useHydrated'
 
 export default function Blog() {
   useDocumentMeta({
@@ -15,7 +16,8 @@ export default function Blog() {
     description: `Plain-English guides from ${site.name} on finding free help in the UK: food, money, housing, student life and more.`,
   })
   const [params, setParams] = useSearchParams()
-  const category = params.get('category')
+  const hydrated = useHydrated()
+  const category = hydrated ? params.get('category') : null
   const categories = getCategories()
   const all = getPosts()
   const posts = category ? all.filter((p) => p.category === category) : all

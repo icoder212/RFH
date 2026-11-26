@@ -64,7 +64,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-8 text-sm text-pine-200 md:flex-row md:items-start md:justify-between">
           <p className="max-w-3xl">
-            © {year} {site.name}. Founded and run by {site.founder.name}. {site.name} is an independent personal
+            © <span suppressHydrationWarning>{year}</span> {site.name}. Founded and run by {site.founder.name}. {site.name} is an independent personal
             initiative. It is not a registered charity or company, and it is not affiliated with, funded by or
             endorsed by any organisation mentioned on this website.
           </p>

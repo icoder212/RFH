@@ -17,7 +17,10 @@ export const site = {
    * On Vercel this is filled in automatically from your production domain.
    * To override it, set VITE_SITE_URL (see .env.example).
    */
-  url: ((import.meta.env.VITE_SITE_URL as string | undefined) || window.location.origin).replace(/\/$/, ''),
+  url: (
+    (import.meta.env.VITE_SITE_URL as string | undefined) ||
+    (typeof window !== 'undefined' ? window.location.origin : 'https://www.reachforhelp.org.uk')
+  ).replace(/\/$/, ''),
 
   /** The address people contact you on. Shown across the site and in the legal pages. */
   email: 'help@reachforhelp.org.uk',

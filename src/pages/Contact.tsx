@@ -9,6 +9,7 @@ import { ButtonLink } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
 import { site } from '../config/site'
 import { useDocumentMeta } from '../lib/useDocumentMeta'
+import { useHydrated } from '../lib/useHydrated'
 
 const validReasons: Reason[] = ['help', 'refer', 'offer', 'other']
 
@@ -33,7 +34,8 @@ const thanks: Record<Reason, { title: string; text: string }> = {
 
 export default function Contact() {
   const [params] = useSearchParams()
-  const reasonParam = params.get('reason') as Reason | null
+  const hydrated = useHydrated()
+  const reasonParam = (hydrated ? params.get('reason') : null) as Reason | null
   const defaultReason = reasonParam && validReasons.includes(reasonParam) ? reasonParam : ''
   const [sent, setSent] = useState<Reason | null>(null)
 

@@ -8,6 +8,7 @@ import { ButtonLink } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
 import { site } from '../config/site'
 import { formatDate, getPost, getPosts } from '../lib/blog'
+import { articleLd } from '../lib/structuredData'
 import { useDocumentMeta } from '../lib/useDocumentMeta'
 import NotFound from './NotFound'
 
@@ -22,6 +23,9 @@ export default function BlogPost() {
     path: `/blog/${slug}`,
     type: 'article',
     noindex: !post,
+    jsonLd: post ? articleLd(post) : undefined,
+    published: post?.date,
+    modified: post?.updated ?? post?.date,
   })
 
   if (!post) return <NotFound />

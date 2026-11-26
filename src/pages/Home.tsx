@@ -13,10 +13,11 @@ import { site } from '../config/site'
 import { audiences, helpAreas, steps } from '../data/content'
 import { photos } from '../data/photos'
 import { getPosts } from '../lib/blog'
+import { organizationLd, websiteLd } from '../lib/structuredData'
 import { useDocumentMeta } from '../lib/useDocumentMeta'
 
 export default function Home() {
-  useDocumentMeta({ path: '/' })
+  useDocumentMeta({ path: '/', jsonLd: [organizationLd(), websiteLd()] })
   const latest = getPosts().slice(0, 3)
 
   return (

@@ -84,7 +84,25 @@ This site was written to be careful and honest, but **it isn't legal advice**. B
 
 ---
 
-## Writing a blog post
+## Search engines and AI assistants
+
+Every page is **pre-built as complete HTML** when the site deploys (`scripts/prerender.mjs`). Google, Bing and AI assistants such as ChatGPT, Claude, Perplexity and Copilot can read every word, even the ones that don't run JavaScript. Visitors still get the fast, interactive site.
+
+Each build automatically creates:
+- a unique title, description, share image and canonical link for every page
+- **structured data** (schema.org): the Organization and WebSite on the home page, and BlogPosting plus breadcrumbs on every guide
+- `sitemap.xml`, including every blog post
+- `robots.txt`, which welcomes all search engines and names the AI crawlers explicitly
+- `llms.txt` and `llms-full.txt`, plain summaries written for AI assistants
+- a proper **404** for pages that don't exist
+
+**After publishing new or updated pages,** run `npm run indexnow`. It tells Bing (which powers ChatGPT search, Copilot and DuckDuckGo) and other IndexNow engines straight away.
+
+**One-time setup, done by you:**
+1. **Google Search Console** at [search.google.com/search-console](https://search.google.com/search-console): add the **Domain** property `reachforhelp.org.uk`, then verify it by adding the TXT record Google gives you in IONOS (**Domains & SSL → DNS**). Then go to **Sitemaps** and submit `sitemap.xml`.
+2. **Bing Webmaster Tools** at [bing.com/webmasters](https://www.bing.com/webmasters): choose **Import from Google Search Console**. This also covers ChatGPT search, Copilot and DuckDuckGo.
+
+
 
 1. Copy `src/content/blog/_template.md` and rename it, e.g. `help-with-water-bills.md`. The file name becomes the address: `/blog/help-with-water-bills`.
 2. Fill in the details between the `---` lines at the top (title, excerpt, date, category).

@@ -39,7 +39,9 @@ export default function About() {
   useDocumentMeta({
     title: 'About',
     path: '/about',
-    description: `${site.name} is an independent, not-for-profit initiative founded by ${site.founder.name} to help people across the UK through hard times.`,
+    description: `${site.name} is an independent, not-for-profit initiative${
+      site.founder.name.startsWith('[') ? '' : ` founded by ${site.founder.name}`
+    } to help people across the UK through hard times. Free, private and not linked to any other organisation.`,
   })
 
   return (
